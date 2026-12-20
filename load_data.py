@@ -1,6 +1,6 @@
 
 import pandas as pd
-from sqlalchemy import create_engine, event
+from sqlalchemy import create_engine, event, Text
 
 # 1. Database connection
 engine = create_engine("sqlite:///bluestock_mf.db")
@@ -29,12 +29,21 @@ data = {}
 
 for name, filename in files.items():
     data[name] = pd.read_csv(f"data/processed/{filename}")
+
+    source_dtype = (
+        {"anomaly_notes": Text()}
+        if name == "scheme_performance"
+        else None
+    )
+
     data[name].to_sql(
         f"src_{name}",
         engine,
         if_exists="replace",
-        index=False
+        index=False,
+        dtype=source_dtype
     )
+
     print(f"Loaded source: {name} | Rows: {len(data[name])}")
 
 # 3. Prepare dimension tables

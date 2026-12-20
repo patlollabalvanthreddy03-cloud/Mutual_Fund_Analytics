@@ -1,28 +1,28 @@
 
 
-\# Bluestock Mutual Fund Analytics
+# Bluestock Mutual Fund Analytics
 
-\## Data Dictionary
-
-
-
-\*\*Database:\*\* `bluestock\_mf.db`  
-
-\*\*Database Engine:\*\* SQLite  
-
-\*\*Data Processing:\*\* Python, Pandas, SQLAlchemy  
-
-\*\*Schema Type:\*\* Star Schema  
-
-\*\*Source Directory:\*\* `data/processed/`
+## Data Dictionary
 
 
 
-\---
+**Database:** `bluestock_mf.db`  
+
+**Database Engine:** SQLite  
+
+**Data Processing:** Python, Pandas, SQLAlchemy  
+
+**Schema Type:** Star Schema  
+
+**Source Directory:** `data/processed/`
 
 
 
-\## 1. Project Overview
+---
+
+
+
+## 1. Project Overview
 
 
 
@@ -32,41 +32,41 @@ This data dictionary documents the source datasets, database tables, columns, da
 
 The database contains six analytical schema tables:
 
-\- `dim\_fund`
+- `dim_fund`
 
-\- `dim\_date`
+- `dim_date`
 
-\- `fact\_nav`
+- `fact_nav`
 
-\- `fact\_transactions`
+- `fact_transactions`
 
-\- `fact\_performance`
+- `fact_performance`
 
-\- `fact\_aum`
-
-
-
-All ten cleaned CSV datasets are also preserved as source tables with the `src\_` prefix.
+- `fact_aum`
 
 
 
-\---
+All ten cleaned CSV datasets are also preserved as source tables with the `src_` prefix.
 
 
 
-\## 2. Dimension Tables
+---
 
 
 
-\### 2.1 dim\_fund
+## 2. Dimension Tables
 
 
 
-\*\*Description:\*\* Stores mutual fund scheme master information.
+### 2.1 dim_fund
 
 
 
-\*\*Source:\*\* `01\_fund\_master.csv`
+**Description:** Stores mutual fund scheme master information.
+
+
+
+**Source:** `01_fund_master.csv`
 
 
 
@@ -74,47 +74,47 @@ All ten cleaned CSV datasets are also preserved as source tables with the `src\_
 
 |---|---|---|
 
-| amfi\_code | INTEGER | Unique AMFI scheme identifier; Primary Key |
+| amfi_code | INTEGER | Unique AMFI scheme identifier; Primary Key |
 
-| fund\_house | TEXT | Asset management company |
+| fund_house | TEXT | Asset management company |
 
-| scheme\_name | TEXT | Mutual fund scheme name |
+| scheme_name | TEXT | Mutual fund scheme name |
 
 | category | TEXT | Fund category |
 
-| sub\_category | TEXT | Fund sub-category |
+| sub_category | TEXT | Fund sub-category |
 
 | plan | TEXT | Scheme plan |
 
-| launch\_date | TEXT | Scheme launch date |
+| launch_date | TEXT | Scheme launch date |
 
 | benchmark | TEXT | Benchmark index |
 
-| expense\_ratio\_pct | REAL | Annual expense ratio percentage |
+| expense_ratio_pct | REAL | Annual expense ratio percentage |
 
-| exit\_load\_pct | REAL | Exit load percentage |
+| exit_load_pct | REAL | Exit load percentage |
 
-| min\_sip\_amount | REAL | Minimum SIP investment |
+| min_sip_amount | REAL | Minimum SIP investment |
 
-| min\_lumpsum\_amount | REAL | Minimum lump-sum investment |
+| min_lumpsum_amount | REAL | Minimum lump-sum investment |
 
-| fund\_manager | TEXT | Fund manager name |
+| fund_manager | TEXT | Fund manager name |
 
-| risk\_category | TEXT | Scheme risk classification |
+| risk_category | TEXT | Scheme risk classification |
 
-| sebi\_category\_code | TEXT | SEBI category code |
-
-
-
-\### 2.2 dim\_date
+| sebi_category_code | TEXT | SEBI category code |
 
 
 
-\*\*Description:\*\* Stores calendar attributes used for time-based analysis.
+### 2.2 dim_date
 
 
 
-\*\*Source:\*\* Derived from NAV history, investor transactions, and AUM dates.
+**Description:** Stores calendar attributes used for time-based analysis.
+
+
+
+**Source:** Derived from NAV history, investor transactions, and AUM dates.
 
 
 
@@ -122,9 +122,9 @@ All ten cleaned CSV datasets are also preserved as source tables with the `src\_
 
 |---|---|---|
 
-| date\_key | INTEGER | Date identifier in YYYYMMDD format; Primary Key |
+| date_key | INTEGER | Date identifier in YYYYMMDD format; Primary Key |
 
-| full\_date | TEXT | Calendar date |
+| full_date | TEXT | Calendar date |
 
 | year | INTEGER | Calendar year |
 
@@ -132,29 +132,29 @@ All ten cleaned CSV datasets are also preserved as source tables with the `src\_
 
 | month | INTEGER | Month number |
 
-| month\_name | TEXT | Month name |
+| month_name | TEXT | Month name |
 
 | day | INTEGER | Day of month |
 
 
 
-\---
+---
 
 
 
-\## 3. Fact Tables
+## 3. Fact Tables
 
 
 
-\### 3.1 fact\_nav
+### 3.1 fact_nav
 
 
 
-\*\*Description:\*\* Stores historical NAV observations for mutual fund schemes.
+**Description:** Stores historical NAV observations for mutual fund schemes.
 
 
 
-\*\*Source:\*\* `02\_nav\_history.csv`
+**Source:** `02_nav_history.csv`
 
 
 
@@ -162,29 +162,29 @@ All ten cleaned CSV datasets are also preserved as source tables with the `src\_
 
 |---|---|---|
 
-| nav\_id | INTEGER | Auto-generated record identifier; Primary Key |
+| nav_id | INTEGER | Auto-generated record identifier; Primary Key |
 
-| amfi\_code | INTEGER | Fund identifier; Foreign Key |
+| amfi_code | INTEGER | Fund identifier; Foreign Key |
 
-| date\_key | INTEGER | NAV date; Foreign Key |
+| date_key | INTEGER | NAV date; Foreign Key |
 
 | nav | REAL | Net Asset Value; must be positive |
 
 
 
-\*\*Business Use:\*\* Historical NAV trends and monthly average NAV analysis.
+**Business Use:** Historical NAV trends and monthly average NAV analysis.
 
 
 
-\### 3.2 fact\_transactions
+### 3.2 fact_transactions
 
 
 
-\*\*Description:\*\* Stores investor mutual fund transaction records.
+**Description:** Stores investor mutual fund transaction records.
 
 
 
-\*\*Source:\*\* `08\_investor\_transactions.csv`
+**Source:** `08_investor_transactions.csv`
 
 
 
@@ -192,49 +192,49 @@ All ten cleaned CSV datasets are also preserved as source tables with the `src\_
 
 |---|---|---|
 
-| transaction\_id | INTEGER | Auto-generated transaction identifier; Primary Key |
+| transaction_id | INTEGER | Auto-generated transaction identifier; Primary Key |
 
-| investor\_id | TEXT | Investor identifier |
+| investor_id | TEXT | Investor identifier |
 
-| transaction\_date\_key | INTEGER | Transaction date; Foreign Key |
+| transaction_date_key | INTEGER | Transaction date; Foreign Key |
 
-| amfi\_code | INTEGER | Fund identifier; Foreign Key |
+| amfi_code | INTEGER | Fund identifier; Foreign Key |
 
-| transaction\_type | TEXT | SIP, Lumpsum, or Redemption |
+| transaction_type | TEXT | SIP, Lumpsum, or Redemption |
 
-| amount\_inr | REAL | Transaction amount in INR |
+| amount_inr | REAL | Transaction amount in INR |
 
 | state | TEXT | Investor state |
 
 | city | TEXT | Investor city |
 
-| city\_tier | TEXT | City classification |
+| city_tier | TEXT | City classification |
 
-| age\_group | TEXT | Investor age group |
+| age_group | TEXT | Investor age group |
 
 | gender | TEXT | Investor gender category |
 
-| annual\_income\_lakh | REAL | Annual income in lakh |
+| annual_income_lakh | REAL | Annual income in lakh |
 
-| payment\_mode | TEXT | Transaction payment method |
+| payment_mode | TEXT | Transaction payment method |
 
-| kyc\_status | TEXT | KYC verification status |
-
-
-
-\*\*Business Use:\*\* Transaction trends, SIP analysis, investor geography, and transaction value analysis.
+| kyc_status | TEXT | KYC verification status |
 
 
 
-\### 3.3 fact\_performance
+**Business Use:** Transaction trends, SIP analysis, investor geography, and transaction value analysis.
 
 
 
-\*\*Description:\*\* Stores mutual fund scheme performance and risk metrics.
+### 3.3 fact_performance
 
 
 
-\*\*Source:\*\* `07\_scheme\_performance.csv`
+**Description:** Stores mutual fund scheme performance and risk metrics.
+
+
+
+**Source:** `07_scheme_performance.csv`
 
 
 
@@ -242,53 +242,53 @@ All ten cleaned CSV datasets are also preserved as source tables with the `src\_
 
 |---|---|---|
 
-| performance\_id | INTEGER | Auto-generated identifier; Primary Key |
+| performance_id | INTEGER | Auto-generated identifier; Primary Key |
 
-| amfi\_code | INTEGER | Fund identifier; Foreign Key |
+| amfi_code | INTEGER | Fund identifier; Foreign Key |
 
-| return\_1yr\_pct | REAL | One-year return percentage |
+| return_1yr_pct | REAL | One-year return percentage |
 
-| return\_3yr\_pct | REAL | Three-year return percentage |
+| return_3yr_pct | REAL | Three-year return percentage |
 
-| return\_5yr\_pct | REAL | Five-year return percentage |
+| return_5yr_pct | REAL | Five-year return percentage |
 
-| benchmark\_3yr\_pct | REAL | Three-year benchmark return |
+| benchmark_3yr_pct | REAL | Three-year benchmark return |
 
 | alpha | REAL | Excess return measure |
 
 | beta | REAL | Market sensitivity measure |
 
-| sharpe\_ratio | REAL | Risk-adjusted return measure |
+| sharpe_ratio | REAL | Risk-adjusted return measure |
 
-| sortino\_ratio | REAL | Downside risk-adjusted return |
+| sortino_ratio | REAL | Downside risk-adjusted return |
 
-| std\_dev\_ann\_pct | REAL | Annualized standard deviation |
+| std_dev_ann_pct | REAL | Annualized standard deviation |
 
-| max\_drawdown\_pct | REAL | Maximum peak-to-trough decline |
+| max_drawdown_pct | REAL | Maximum peak-to-trough decline |
 
-| aum\_crore | REAL | Assets under management in crore |
+| aum_crore | REAL | Assets under management in crore |
 
-| expense\_ratio\_pct | REAL | Annual expense ratio |
+| expense_ratio_pct | REAL | Annual expense ratio |
 
-| morningstar\_rating | INTEGER | Scheme rating |
+| morningstar_rating | INTEGER | Scheme rating |
 
-| risk\_grade | TEXT | Risk classification grade |
-
-
-
-\*\*Business Use:\*\* Fund performance comparison, risk analysis, and expense ratio evaluation.
+| risk_grade | TEXT | Risk classification grade |
 
 
 
-\### 3.4 fact\_aum
+**Business Use:** Fund performance comparison, risk analysis, and expense ratio evaluation.
 
 
 
-\*\*Description:\*\* Stores fund-house-level Assets Under Management information.
+### 3.4 fact_aum
 
 
 
-\*\*Source:\*\* `03\_aum\_by\_fund\_house.csv`
+**Description:** Stores fund-house-level Assets Under Management information.
+
+
+
+**Source:** `03_aum_by_fund_house.csv`
 
 
 
@@ -296,29 +296,29 @@ All ten cleaned CSV datasets are also preserved as source tables with the `src\_
 
 |---|---|---|
 
-| aum\_id | INTEGER | Auto-generated identifier; Primary Key |
+| aum_id | INTEGER | Auto-generated identifier; Primary Key |
 
-| date\_key | INTEGER | Reporting date; Foreign Key |
+| date_key | INTEGER | Reporting date; Foreign Key |
 
-| fund\_house | TEXT | Asset management company |
+| fund_house | TEXT | Asset management company |
 
-| aum\_lakh\_crore | REAL | AUM in lakh crore |
+| aum_lakh_crore | REAL | AUM in lakh crore |
 
-| aum\_crore | REAL | AUM in crore |
+| aum_crore | REAL | AUM in crore |
 
-| num\_schemes | INTEGER | Number of schemes |
-
-
-
-\*\*Business Use:\*\* Fund-house AUM comparison and growth analysis.
+| num_schemes | INTEGER | Number of schemes |
 
 
 
-\---
+**Business Use:** Fund-house AUM comparison and growth analysis.
 
 
 
-\## 4. Source Dataset Reference
+---
+
+
+
+## 4. Source Dataset Reference
 
 
 
@@ -330,89 +330,89 @@ All ten cleaned datasets are stored in `data/processed/`.
 
 |---|---|---|
 
-| 01\_fund\_master.csv | src\_fund\_master | Scheme master details |
+| 01_fund_master.csv | src_fund_master | Scheme master details |
 
-| 02\_nav\_history.csv | src\_nav\_history | Historical NAV records |
+| 02_nav_history.csv | src_nav_history | Historical NAV records |
 
-| 03\_aum\_by\_fund\_house.csv | src\_aum\_by\_fund\_house | Fund-house AUM |
+| 03_aum_by_fund_house.csv | src_aum_by_fund_house | Fund-house AUM |
 
-| 04\_monthly\_sip\_inflows.csv | src\_monthly\_sip\_inflows | Monthly SIP statistics |
+| 04_monthly_sip_inflows.csv | src_monthly_sip_inflows | Monthly SIP statistics |
 
-| 05\_category\_inflows.csv | src\_category\_inflows | Category-wise inflows |
+| 05_category_inflows.csv | src_category_inflows | Category-wise inflows |
 
-| 06\_industry\_folio\_count.csv | src\_industry\_folio\_count | Industry folio statistics |
+| 06_industry_folio_count.csv | src_industry_folio_count | Industry folio statistics |
 
-| 07\_scheme\_performance.csv | src\_scheme\_performance | Scheme performance metrics |
+| 07_scheme_performance.csv | src_scheme_performance | Scheme performance metrics |
 
-| 08\_investor\_transactions.csv | src\_investor\_transactions | Investor transactions |
+| 08_investor_transactions.csv | src_investor_transactions | Investor transactions |
 
-| 09\_portfolio\_holdings.csv | src\_portfolio\_holdings | Scheme portfolio holdings |
+| 09_portfolio_holdings.csv | src_portfolio_holdings | Scheme portfolio holdings |
 
-| 10\_benchmark\_indices.csv | src\_benchmark\_indices | Benchmark index values |
-
-
-
-\### Additional Scheme Performance Validation Fields
+| 10_benchmark_indices.csv | src_benchmark_indices | Benchmark index values |
 
 
 
-The cleaned `src\_scheme\_performance` source table contains two additional validation columns:
+### Additional Scheme Performance Validation Fields
 
 
 
-\- `anomaly\_flag` (INTEGER/BOOLEAN): Indicates whether a validation anomaly was detected (1 = anomaly, 0 = no anomaly).
-
-\- `anomaly\_notes` (TEXT): Describes the detected validation issue, if any.
+The cleaned `src_scheme_performance` source table contains two additional validation columns:
 
 
 
-\*\*Validation results:\*\*
+- `anomaly_flag` (INTEGER/BOOLEAN): Indicates whether a validation anomaly was detected (1 = anomaly, 0 = no anomaly).
 
-\- Total records checked: 40
-
-\- Anomalies detected: 0
-
-\- Expense ratio violations: 0
-
-\- All return fields passed numeric validation.
+- `anomaly_notes` (TEXT): Describes the detected validation issue, if any.
 
 
 
-These fields are retained in the cleaned source dataset and source database table. They are not included in the curated `fact\_performance` table.
+**Validation results:**
+
+- Total records checked: 40
+
+- Anomalies detected: 0
+
+- Expense ratio violations: 0
+
+- All return fields passed numeric validation.
 
 
 
-\---
+These fields are retained in the cleaned source dataset and source database table. They are not included in the curated `fact_performance` table.
 
 
 
-\## 5. Database Relationships
+---
 
 
 
-\- `dim\_fund.amfi\_code` → `fact\_nav.amfi\_code`
-
-\- `dim\_date.date\_key` → `fact\_nav.date\_key`
-
-\- `dim\_fund.amfi\_code` → `fact\_transactions.amfi\_code`
-
-\- `dim\_date.date\_key` → `fact\_transactions.transaction\_date\_key`
-
-\- `dim\_fund.amfi\_code` → `fact\_performance.amfi\_code`
-
-\- `dim\_date.date\_key` → `fact\_aum.date\_key`
+## 5. Database Relationships
 
 
 
-\*\*Note:\*\* `fact\_aum` contains fund-house-level aggregated data. Therefore, it does not directly reference an individual fund.
+- `dim_fund.amfi_code` → `fact_nav.amfi_code`
+
+- `dim_date.date_key` → `fact_nav.date_key`
+
+- `dim_fund.amfi_code` → `fact_transactions.amfi_code`
+
+- `dim_date.date_key` → `fact_transactions.transaction_date_key`
+
+- `dim_fund.amfi_code` → `fact_performance.amfi_code`
+
+- `dim_date.date_key` → `fact_aum.date_key`
 
 
 
-\---
+**Note:** `fact_aum` contains fund-house-level aggregated data. Therefore, it does not directly reference an individual fund.
 
 
 
-\## 6. Data Quality and Validation
+---
+
+
+
+## 6. Data Quality and Validation
 
 
 
@@ -420,39 +420,39 @@ The following checks were performed during data preparation and database loading
 
 
 
-\- Missing values were inspected across all ten source datasets.
+- Missing values were inspected across all ten source datasets.
 
-\- Duplicate records were checked.
+- Duplicate records were checked.
 
-\- Date fields were standardized.
+- Date fields were standardized.
 
-\- NAV values were validated as positive.
+- NAV values were validated as positive.
 
-\- Transaction amounts were validated as positive.
+- Transaction amounts were validated as positive.
 
-\- Transaction types and KYC statuses were inspected.
+- Transaction types and KYC statuses were inspected.
 
-\- Expense ratios were checked against the specified range of 0.1% to 2.5%.
+- Expense ratios were checked against the specified range of 0.1% to 2.5%.
 
-\- Primary key and foreign key relationships were tested.
+- Primary key and foreign key relationships were tested.
 
-\- Database integrity was verified using SQLite integrity checks.
-
-
-
-\*\*Database Verification Results:\*\*
-
-\- Foreign Key Check: Passed
-
-\- Database Integrity Check: Passed
+- Database integrity was verified using SQLite integrity checks.
 
 
 
-\---
+**Database Verification Results:**
+
+- Foreign Key Check: Passed
+
+- Database Integrity Check: Passed
 
 
 
-\## 7. Technology Stack
+---
+
+
+
+## 7. Technology Stack
 
 
 
@@ -472,13 +472,160 @@ The following checks were performed during data preparation and database loading
 
 
 
-\---
+---
 
 
 
-\*\*Document Status:\*\* Day 2 Database Design and Loading Documentation  
+**Document Status:** Day 2 Database Design and Loading Documentation  
 
-\*\*Project:\*\* Bluestock Mutual Fund Analytics
+**Project:** Bluestock Mutual Fund Analytics
 
 
 
+## 8. Detailed Source Dataset Column Reference
+
+This section documents all 10 cleaned source datasets, including column names, SQLite-compatible data types, and business definitions.
+
+### 8.1 Fund Master (`01_fund_master.csv`)
+
+| Column | Data Type | Business Definition |
+|---|---|---|
+| amfi_code | INTEGER | Unique AMFI scheme identifier. |
+| fund_house | TEXT | Asset management company managing the fund. |
+| scheme_name | TEXT | Official mutual fund scheme name. |
+| category | TEXT | Broad investment category. |
+| sub_category | TEXT | Specific investment classification. |
+| plan | TEXT | Scheme plan, such as Direct or Regular. |
+| launch_date | TEXT | Scheme launch date. |
+| benchmark | TEXT | Benchmark index used for performance comparison. |
+| expense_ratio_pct | REAL | Annual expense ratio in percentage. |
+| exit_load_pct | REAL | Applicable exit load percentage. |
+| min_sip_amount | INTEGER | Minimum SIP investment amount. |
+| min_lumpsum_amount | INTEGER | Minimum lump-sum investment amount. |
+| fund_manager | TEXT | Fund manager responsible for the scheme. |
+| risk_category | TEXT | Scheme risk classification. |
+| sebi_category_code | TEXT | SEBI category identifier. |
+
+### 8.2 NAV History (`02_nav_history.csv`)
+
+| Column | Data Type | Business Definition |
+|---|---|---|
+| amfi_code | INTEGER | AMFI identifier of the mutual fund scheme. |
+| date | TEXT | Date on which NAV is recorded (ISO date format). |
+| nav | REAL | Net Asset Value per unit. |
+
+### 8.3 AUM by Fund House (`03_aum_by_fund_house.csv`)
+
+| Column | Data Type | Business Definition |
+|---|---|---|
+| date | TEXT | Reporting date of assets under management. |
+| fund_house | TEXT | Asset management company name. |
+| aum_lakh_crore | REAL | Assets under management in lakh crore rupees. |
+| aum_crore | INTEGER | Assets under management in crore rupees. |
+| num_schemes | INTEGER | Number of schemes managed by the fund house. |
+
+### 8.4 Monthly SIP Inflows (`04_monthly_sip_inflows.csv`)
+
+| Column | Data Type | Business Definition |
+|---|---|---|
+| month | TEXT | Reporting month in YYYY-MM format. |
+| sip_inflow_crore | INTEGER | Monthly SIP contribution in crore rupees. |
+| active_sip_accounts_crore | REAL | Active SIP accounts, measured in crore. |
+| new_sip_accounts_lakh | REAL | Newly registered SIP accounts, measured in lakh. |
+| sip_aum_lakh_crore | REAL | SIP assets under management in lakh crore rupees. |
+| yoy_growth_pct | REAL | Year-on-year SIP inflow growth percentage. Null when prior-year comparison is unavailable. |
+
+### 8.5 Category Inflows (`05_category_inflows.csv`)
+
+| Column | Data Type | Business Definition |
+|---|---|---|
+| month | TEXT | Reporting month in YYYY-MM format. |
+| category | TEXT | Mutual fund investment category. |
+| net_inflow_crore | REAL | Net investor inflow or outflow in crore rupees. |
+
+### 8.6 Industry Folio Count (`06_industry_folio_count.csv`)
+
+| Column | Data Type | Business Definition |
+|---|---|---|
+| month | TEXT | Reporting month in YYYY-MM format. |
+| total_folios_crore | REAL | Total mutual fund folios in crore. |
+| equity_folios_crore | REAL | Equity mutual fund folios in crore. |
+| debt_folios_crore | REAL | Debt mutual fund folios in crore. |
+| hybrid_folios_crore | REAL | Hybrid mutual fund folios in crore. |
+| others_folios_crore | REAL | Folios belonging to other fund categories in crore. |
+
+### 8.7 Scheme Performance (`07_scheme_performance.csv`)
+
+| Column | Data Type | Business Definition |
+|---|---|---|
+| amfi_code | INTEGER | Unique AMFI scheme identifier. |
+| scheme_name | TEXT | Mutual fund scheme name. |
+| fund_house | TEXT | Asset management company managing the scheme. |
+| category | TEXT | Mutual fund investment category. |
+| plan | TEXT | Scheme plan type. |
+| return_1yr_pct | REAL | One-year scheme return percentage. |
+| return_3yr_pct | REAL | Three-year scheme return percentage. |
+| return_5yr_pct | REAL | Five-year scheme return percentage. |
+| benchmark_3yr_pct | REAL | Benchmark three-year return percentage. |
+| alpha | REAL | Risk-adjusted excess return relative to benchmark. |
+| beta | REAL | Measure of scheme sensitivity to market movements. |
+| sharpe_ratio | REAL | Risk-adjusted return measured using total volatility. |
+| sortino_ratio | REAL | Risk-adjusted return measured using downside risk. |
+| std_dev_ann_pct | REAL | Annualised standard deviation of returns. |
+| max_drawdown_pct | REAL | Maximum observed peak-to-trough decline percentage. |
+| aum_crore | INTEGER | Scheme assets under management in crore rupees. |
+| expense_ratio_pct | REAL | Annual scheme expense ratio percentage. |
+| morningstar_rating | INTEGER | Morningstar scheme rating. |
+| risk_grade | TEXT | Scheme risk classification or grade. |
+| anomaly_notes | TEXT | Description of detected data-quality anomalies; null when none are detected. |
+| anomaly_flag | INTEGER (BOOLEAN) | Boolean indicator showing whether an anomaly was detected (1 = Yes, 0 = No). |
+
+### 8.8 Investor Transactions (`08_investor_transactions.csv`)
+
+| Column | Data Type | Business Definition |
+|---|---|---|
+| investor_id | TEXT | Unique investor identifier. |
+| transaction_date | TEXT | Date of the investment transaction. |
+| amfi_code | INTEGER | AMFI scheme identifier associated with the transaction. |
+| transaction_type | TEXT | Transaction classification: SIP, Lumpsum, or Redemption. |
+| amount_inr | INTEGER | Transaction amount in Indian rupees. |
+| state | TEXT | Investor's state. |
+| city | TEXT | Investor's city. |
+| city_tier | TEXT | Classification of city by tier. |
+| age_group | TEXT | Investor age-group category. |
+| gender | TEXT | Gender category recorded in the source dataset. |
+| annual_income_lakh | REAL | Investor annual income in lakh rupees. |
+| payment_mode | TEXT | Payment method used for the transaction. |
+| kyc_status | TEXT | KYC verification status: Verified or Pending. |
+
+### 8.9 Portfolio Holdings (`09_portfolio_holdings.csv`)
+
+| Column | Data Type | Business Definition |
+|---|---|---|
+| amfi_code | INTEGER | AMFI scheme identifier. |
+| stock_symbol | TEXT | Stock market trading symbol. |
+| stock_name | TEXT | Name of the underlying stock. |
+| sector | TEXT | Industry sector of the stock. |
+| weight_pct | REAL | Stock weight in the mutual fund portfolio percentage. |
+| market_value_cr | REAL | Market value of the holding in crore rupees. |
+| current_price_inr | REAL | Current stock price in Indian rupees. |
+| portfolio_date | TEXT | Date of the portfolio holding snapshot. |
+
+### 8.10 Benchmark Indices (`10_benchmark_indices.csv`)
+
+| Column | Data Type | Business Definition |
+|---|---|---|
+| date | TEXT | Date of benchmark index observation. |
+| index_name | TEXT | Name of the benchmark market index. |
+| close_value | REAL | Closing value of the benchmark index. |
+
+### 8.11 Source Data Type Convention
+
+- INTEGER: Whole-number values and identifiers.
+- REAL: Decimal and percentage values.
+- TEXT: Names, categories, dates, and descriptive fields.
+- BOOLEAN: Logical flag stored as INTEGER in SQLite (1 or 0).
+
+**Total source datasets documented:** 10  
+**Total source columns documented:** 83  
+**Database:** bluestock_mf.db
